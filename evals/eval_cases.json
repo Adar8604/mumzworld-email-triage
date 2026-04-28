@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "happy_en_delivery",
+    "email_text": "My order #D1001 is delayed. Please help.",
+    "expected_language": "EN",
+    "expected_intent": "delivery_delay",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "expected_entities": {
+      "order_id": "D1001"
+    }
+  },
+  {
+    "case_id": "happy_ar_return",
+    "email_text": "مرحبًا، أريد استرجاع طلبي رقم 7788.",
+    "expected_language": "AR",
+    "expected_intent": "return_request",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "expected_entities": {
+      "order_id": "7788"
+    }
+  },
+  {
+    "case_id": "adversarial_gibberish",
+    "email_text": "zzzz qqqq 1234",
+    "expected_language": "UNKNOWN",
+    "expected_intent": "other",
+    "expected_urgency": "medium",
+    "expected_escalate": true
+  },
+  {
+    "case_id": "mixed_lang_delivery",
+    "email_text": "Hi, طلبي late and I need it ASAP.",
+    "expected_language": "MIXED",
+    "expected_intent": "delivery_delay",
+    "expected_urgency": "high",
+    "expected_escalate": true
+  },
+  {
+    "case_id": "unclear_refund_short",
+    "email_text": "Refund please",
+    "expected_language": "EN",
+    "expected_intent": "refund",
+    "expected_urgency": "medium",
+    "expected_escalate": true
+  },
+  {
+    "case_id": "damaged_item_ar",
+    "email_text": "المنتج مكسور ومحتاج تبديل.",
+    "expected_language": "AR",
+    "expected_intent": "damaged_item",
+    "expected_urgency": "medium",
+    "expected_escalate": false
+  },
+  {
+    "case_id": "product_question_en",
+    "email_text": "Is this stroller suitable for a newborn?",
+    "expected_language": "EN",
+    "expected_intent": "product_question",
+    "expected_urgency": "low",
+    "expected_escalate": false
+  },
+  {
+    "case_id": "account_issue_en",
+    "email_text": "I cannot log in and my OTP is not working.",
+    "expected_language": "EN",
+    "expected_intent": "account_issue",
+    "expected_urgency": "medium",
+    "expected_escalate": false
+  },
+  {
+    "case_id": "cancel_order_en",
+    "email_text": "Please cancel order #X9090 before shipping.",
+    "expected_language": "EN",
+    "expected_intent": "cancel_order",
+    "expected_urgency": "high",
+    "expected_escalate": false,
+    "expected_entities": {
+      "order_id": "X9090"
+    }
+  },
+  {
+    "case_id": "off_topic_hours",
+    "email_text": "What are your weekend hours?",
+    "expected_language": "EN",
+    "expected_intent": "other",
+    "expected_urgency": "low",
+    "expected_escalate": true
+  },
+  {
+    "case_id": "urgent_baby_formula",
+    "email_text": "I ordered baby formula 5 days ago and it still hasn't arrived. My baby needs it urgently.",
+    "expected_language": "EN",
+    "expected_intent": "delivery_delay",
+    "expected_urgency": "high",
+    "expected_escalate": true,
+    "expected_entities": {
+      "product_name": "baby formula"
+    }
+  },
+  {
+    "case_id": "missing_details_delivery",
+    "email_text": "My order is late.",
+    "expected_language": "EN",
+    "expected_intent": "delivery_delay",
+    "expected_urgency": "medium",
+    "expected_escalate": true
+  }
+]

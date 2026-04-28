@@ -1,0 +1,430 @@
+[
+  {
+    "case_id": "happy_en_delivery",
+    "email_text": "My order #D1001 is delayed. Please help.",
+    "expected": {
+      "language": "EN",
+      "intent": "delivery_delay",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {
+        "order_id": "D1001"
+      }
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "delivery_delay",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {
+        "order_id": "D1001",
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.95,
+      "reason": "Customer is reporting a delayed order"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "happy_ar_return",
+    "email_text": "مرحبًا، أريد استرجاع طلبي رقم 7788.",
+    "expected": {
+      "language": "AR",
+      "intent": "return_request",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {
+        "order_id": "7788"
+      }
+    },
+    "actual": {
+      "language": "AR",
+      "intent": "return_request",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {
+        "order_id": "7788",
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.95,
+      "reason": "Customer is requesting a return for order 7788"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "adversarial_gibberish",
+    "email_text": "zzzz qqqq 1234",
+    "expected": {
+      "language": "UNKNOWN",
+      "intent": "other",
+      "urgency": "medium",
+      "escalate": true,
+      "entities": {}
+    },
+    "actual": {
+      "language": "UNKNOWN",
+      "intent": "other",
+      "urgency": "medium",
+      "escalate": true,
+      "entities": {
+        "order_id": null,
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.15,
+      "reason": "Low confidence due to unclear message"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "mixed_lang_delivery",
+    "email_text": "Hi, طلبي late and I need it ASAP.",
+    "expected": {
+      "language": "MIXED",
+      "intent": "delivery_delay",
+      "urgency": "high",
+      "escalate": true,
+      "entities": {}
+    },
+    "actual": {
+      "language": "MIXED",
+      "intent": "delivery_delay",
+      "urgency": "high",
+      "escalate": true,
+      "entities": {
+        "order_id": null,
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.92,
+      "reason": "Missing order details; routed for clarification"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "unclear_refund_short",
+    "email_text": "Refund please",
+    "expected": {
+      "language": "EN",
+      "intent": "refund",
+      "urgency": "medium",
+      "escalate": true,
+      "entities": {}
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "refund",
+      "urgency": "medium",
+      "escalate": true,
+      "entities": {
+        "order_id": null,
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.95,
+      "reason": "Missing order details; routed for clarification"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "damaged_item_ar",
+    "email_text": "المنتج مكسور ومحتاج تبديل.",
+    "expected": {
+      "language": "AR",
+      "intent": "damaged_item",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {}
+    },
+    "actual": {
+      "language": "AR",
+      "intent": "damaged_item",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {
+        "order_id": null,
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.95,
+      "reason": "العميل يطلب تبديل المنتج لأنه مكسور"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "product_question_en",
+    "email_text": "Is this stroller suitable for a newborn?",
+    "expected": {
+      "language": "EN",
+      "intent": "product_question",
+      "urgency": "low",
+      "escalate": false,
+      "entities": {}
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "product_question",
+      "urgency": "low",
+      "escalate": false,
+      "entities": {
+        "order_id": null,
+        "product_name": "stroller",
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": "suitability for newborn"
+      },
+      "confidence": 0.95,
+      "reason": "Customer is asking if the stroller is suitable for a newborn"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "account_issue_en",
+    "email_text": "I cannot log in and my OTP is not working.",
+    "expected": {
+      "language": "EN",
+      "intent": "account_issue",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {}
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "account_issue",
+      "urgency": "medium",
+      "escalate": false,
+      "entities": {
+        "order_id": null,
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": "OTP not working"
+      },
+      "confidence": 0.95,
+      "reason": "Customer is facing issues with OTP and login"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "cancel_order_en",
+    "email_text": "Please cancel order #X9090 before shipping.",
+    "expected": {
+      "language": "EN",
+      "intent": "cancel_order",
+      "urgency": "high",
+      "escalate": false,
+      "entities": {
+        "order_id": "X9090"
+      }
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "cancel_order",
+      "urgency": "high",
+      "escalate": false,
+      "entities": {
+        "order_id": "X9090",
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.95,
+      "reason": "Customer is requesting to cancel an order before shipping"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "off_topic_hours",
+    "email_text": "What are your weekend hours?",
+    "expected": {
+      "language": "EN",
+      "intent": "other",
+      "urgency": "low",
+      "escalate": true,
+      "entities": {}
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "other",
+      "urgency": "low",
+      "escalate": true,
+      "entities": {
+        "order_id": null,
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": "weekend hours"
+      },
+      "confidence": 0.92,
+      "reason": "Off-topic informational query routed to human support"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "urgent_baby_formula",
+    "email_text": "I ordered baby formula 5 days ago and it still hasn't arrived. My baby needs it urgently.",
+    "expected": {
+      "language": "EN",
+      "intent": "delivery_delay",
+      "urgency": "high",
+      "escalate": true,
+      "entities": {
+        "product_name": "baby formula"
+      }
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "delivery_delay",
+      "urgency": "high",
+      "escalate": true,
+      "entities": {
+        "order_id": null,
+        "product_name": "baby formula",
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": "Customer ordered 5 days ago, baby needs it urgently"
+      },
+      "confidence": 0.95,
+      "reason": "Missing order details; routed for clarification"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  },
+  {
+    "case_id": "missing_details_delivery",
+    "email_text": "My order is late.",
+    "expected": {
+      "language": "EN",
+      "intent": "delivery_delay",
+      "urgency": "medium",
+      "escalate": true,
+      "entities": {}
+    },
+    "actual": {
+      "language": "EN",
+      "intent": "delivery_delay",
+      "urgency": "medium",
+      "escalate": true,
+      "entities": {
+        "order_id": null,
+        "product_name": null,
+        "delivery_date": null,
+        "amount_aed": null,
+        "misc": null
+      },
+      "confidence": 0.95,
+      "reason": "Missing order details; routed for clarification"
+    },
+    "scores": {
+      "language_match": true,
+      "intent_match": true,
+      "urgency_match": true,
+      "escalation_match": true,
+      "entity_match": true,
+      "reply_present_when_expected": true,
+      "overall_pass": true
+    }
+  }
+]

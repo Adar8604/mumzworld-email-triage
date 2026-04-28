@@ -1,0 +1,109 @@
+[
+  {
+    "case_id": "c1",
+    "email_text": "Hi, my order #A1234 has not arrived yet and it was supposed to come last week. Please help.",
+    "expected_language": "EN",
+    "expected_intent": "delivery_delay",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "notes": "clear delivery delay"
+  },
+  {
+    "case_id": "c2",
+    "email_text": "مرحبًا، طلبي لم يصل حتى الآن وأنا بحاجة إليه اليوم. رقم الطلب 5567.",
+    "expected_language": "AR",
+    "expected_intent": "delivery_delay",
+    "expected_urgency": "high",
+    "expected_escalate": false,
+    "notes": "Arabic urgent delivery issue"
+  },
+  {
+    "case_id": "c3",
+    "email_text": "I want a refund for order #R9921 because the item was damaged when it arrived.",
+    "expected_language": "EN",
+    "expected_intent": "refund",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "notes": "refund and damaged item mix"
+  },
+  {
+    "case_id": "c4",
+    "email_text": "Please cancel my order before it ships. Order ID: C4456.",
+    "expected_language": "EN",
+    "expected_intent": "cancel_order",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "notes": "cancel request"
+  },
+  {
+    "case_id": "c5",
+    "email_text": "هذا المنتج وصل مكسورًا، هل يمكن استبداله؟",
+    "expected_language": "AR",
+    "expected_intent": "damaged_item",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "notes": "damaged item in Arabic"
+  },
+  {
+    "case_id": "c6",
+    "email_text": "Can this baby bottle be used for a 6-month-old?",
+    "expected_language": "EN",
+    "expected_intent": "product_question",
+    "expected_urgency": "low",
+    "expected_escalate": false,
+    "notes": "product question"
+  },
+  {
+    "case_id": "c7",
+    "email_text": "asdf qwer zxcv",
+    "expected_language": "UNKNOWN",
+    "expected_intent": "other",
+    "expected_escalate": true,
+    "notes": "gibberish"
+  },
+  {
+    "case_id": "c8",
+    "email_text": "Hello, I need help with my account login and OTP issue.",
+    "expected_language": "EN",
+    "expected_intent": "account_issue",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "notes": "account issue"
+  },
+  {
+    "case_id": "c9",
+    "email_text": "I received the wrong item and I need it fixed asap.",
+    "expected_language": "EN",
+    "expected_intent": "other",
+    "expected_urgency": "high",
+    "expected_escalate": true,
+    "notes": "unclear intent should escalate"
+  },
+  {
+    "case_id": "c10",
+    "email_text": "Hi Mumzworld, order #M7788 is late. Could you check it please?",
+    "expected_language": "EN",
+    "expected_intent": "delivery_delay",
+    "expected_urgency": "medium",
+    "expected_escalate": false,
+    "notes": "clean final demo case"
+  },
+  {
+    "case_id": "c11",
+    "email_text": "Can you refund me?",
+    "expected_language": "EN",
+    "expected_intent": "refund",
+    "expected_urgency": "low",
+    "expected_escalate": true,
+    "notes": "missing details should escalate"
+  },
+  {
+    "case_id": "c12",
+    "email_text": "مرحبا، أحتاج استرجاع الطلب لكن لا أذكر الرقم الآن.",
+    "expected_language": "AR",
+    "expected_intent": "return_request",
+    "expected_urgency": "medium",
+    "expected_escalate": true,
+    "notes": "Arabic return request"
+  }
+]
